@@ -1,4 +1,4 @@
-"""Tiện ích dùng chung cho bước 3 (fix-tests) và bước 4 (verify-tests) trên project bên ngoài."""
+"""Tiện ích dùng chung cho bước 3 (utr fix) và bước 4 (utr verify) trên project bên ngoài."""
 import difflib
 import json
 import subprocess

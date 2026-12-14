@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lọc nhận xét của LLM review theo kiểu hỏi đáp trên terminal.
 
-Đọc các file <spec>.json trong thư mục --out-dir của review-tests, hỏi lần lượt từng nhận xét
+Đọc các file <spec>.json trong thư mục --out-dir của utr review, hỏi lần lượt từng nhận xét
 chưa pass (warn / fail), người dùng gán nhãn và ghi chú. Kết quả lưu sau mỗi câu trả lời vào
 triage.json (chạy lại sẽ tiếp tục chỗ còn dở) và xuất triage.md (bảng + thống kê precision).
 
@@ -102,14 +102,14 @@ def write_report(out_dir: Path, findings, answers):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("out_dir", type=Path, help="thư mục --out-dir của review-tests")
+    ap.add_argument("out_dir", type=Path, help="thư mục --out-dir của utr review")
     ap.add_argument("--redo", action="store_true", help="hỏi lại cả những nhận xét đã lọc")
     ap.add_argument("--include-pass", action="store_true", help="hỏi cả các tiêu chí LLM chấm pass")
     a = ap.parse_args()
     out = a.out_dir.expanduser()
     findings = load_findings(out, a.include_pass)
     if not findings:
-        sys.exit(f"Không thấy file JSON review trong {out}. Chạy review-tests với --out-dir trước.")
+        sys.exit(f"Không thấy file JSON review trong {out}. Chạy `utr review ... --out-dir` trước.")
     store = out / "triage.json"
     answers = json.loads(store.read_text()) if store.exists() else {}
     todo = [f for f in findings if a.redo or f["key"] not in answers]

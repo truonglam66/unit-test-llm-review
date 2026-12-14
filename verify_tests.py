@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bước 4: kiểm chứng test đã sửa bằng mutation mục tiêu, so sánh test cũ với test mới.
 
-Với mỗi <out-dir>/<tên>.fix.json do fix-tests tạo:
+Với mỗi <out-dir>/<tên>.fix.json do `utr fix` tạo:
   1. Chạy test cũ và test mới trên source gốc: cả hai phải pass.
   2. Với từng mutation mục tiêu: sửa TẠM source, chạy test cũ và test mới.
      Test fail = mutation bị bắt (tốt). Source luôn được khôi phục, kể cả khi bấm Ctrl+C.
@@ -158,7 +158,7 @@ def write_report(out: Path, results: list[dict]):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("out_dir", type=Path, help="thư mục --out-dir đã chạy fix-tests")
+    ap.add_argument("out_dir", type=Path, help="thư mục --out-dir đã chạy utr fix")
     ap.add_argument("--no-coverage", action="store_true", help="không đo code coverage")
     ap.add_argument("--only", nargs="+", metavar="TÊN", help="chỉ kiểm chứng các file test có tên chứa một trong các chuỗi này")
     a = ap.parse_args()
@@ -168,7 +168,7 @@ def main():
     if a.only:
         print(f"Chọn {len(fixes)} file: " + ", ".join(Path(f["spec"]).name for f in fixes))
     if not fixes:
-        sys.exit(f"Không có file .fix.json trong {out}. Chạy bước 3 trước: fix-tests {a.out_dir}")
+        sys.exit(f"Không có file .fix.json trong {out}. Chạy bước 3 trước: utr fix {a.out_dir}")
     results = []
     try:
         for fix in fixes:

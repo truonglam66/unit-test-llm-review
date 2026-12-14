@@ -5,9 +5,9 @@ __pycache__/
 *.pyc
 
 # Kết quả chạy (sinh ra khi chạy pipeline / experiment / Stryker)
-demo/runs/
-demo/results/
-demo/reports/
+/runs/
+/results/
+/reports/
 .stryker-tmp/
 
 # Công cụ, editor, hệ điều hành
@@ -22,5 +22,5 @@ demo/reports/
 .env.*
 
 # Script cá nhân (job chạy hằng ngày, đường dẫn riêng của máy)
-demo/daily_run.py
-demo/daily-run
+/daily_run.py
+/daily-run

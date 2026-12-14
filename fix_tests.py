@@ -5,7 +5,7 @@ Với mỗi file test có nhận xét đúng:
   1. LLM viết lại file test + liệt kê các mutation mục tiêu mà test mới phải bắt được.
   2. Chạy test mới (LLM được sửa 1 lần nếu fail).
   3. Hiện diff, hỏi người dùng có ghi đè file test không. Bản cũ lưu ở <out-dir>/<tên>.orig.
-  4. Lưu <out-dir>/<tên>.fix.json (mutation mục tiêu) cho bước 4 (verify-tests).
+  4. Lưu <out-dir>/<tên>.fix.json (mutation mục tiêu) cho bước 4 (utr verify).
 
 Dùng: python fix_tests.py ~/ut-review-v1 [--model sonnet] [--only vat-rate auth.store ...] [--yes]
 """
@@ -116,7 +116,7 @@ def fix_one(spec: Path, findings: list[dict], out: Path, model: str, auto_yes: b
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("out_dir", type=Path, help="thư mục --out-dir đã chạy review-tests và triage")
+    ap.add_argument("out_dir", type=Path, help="thư mục --out-dir đã chạy utr review và utr triage")
     ap.add_argument("--model", default=llm.DEFAULT_MODEL)
     ap.add_argument("--only", nargs="+", metavar="TÊN", help="chỉ sửa các file test có tên chứa một trong các chuỗi này")
     ap.add_argument("--yes", action="store_true", help="tự đồng ý ghi đè, không hỏi")
@@ -153,7 +153,7 @@ def main():
                 print(f"{RED}{e.explain()}{RST}")
                 break
             print(f"{RED}Lỗi LLM với {spec.name}: {e}{RST}")
-    print(f"\nXong {done} file. Bước tiếp theo: verify-tests {a.out_dir}")
+    print(f"\nXong {done} file. Bước tiếp theo: utr verify {a.out_dir}")
 
 
 if __name__ == "__main__":

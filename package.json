@@ -1,0 +1,35 @@
+{
+  "name": "unit-test-llm-review",
+  "version": "1.0.0",
+  "description": "Review, sửa và kiểm chứng unit test bằng LLM",
+  "private": true,
+  "bin": {
+    "utr": "utr"
+  },
+  "scripts": {
+    "setup": "./utr setup"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "unit-test",
+    "llm",
+    "test-review",
+    "mutation-testing",
+    "jest",
+    "vitest",
+    "claude"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@stryker-mutator/core": "^10.0.0",
+    "@stryker-mutator/jest-runner": "^10.0.0",
+    "@types/jest": "^30.0.0",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3"
+  }
+}

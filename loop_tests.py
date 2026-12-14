@@ -17,7 +17,7 @@ Dừng khi: đạt ngưỡng | --patience loop liên tiếp không được ch�
 sẽ tiếp tục từ loop tiếp theo (chạy `--loop` nhiều lần = chạy một lần không có cờ, nếu chưa gặp điều kiện dừng).
 
 Dùng (từ thư mục gốc project cần review):
-  loop-tests src/store/__tests__/auth.store.spec.ts [--loop] [--threshold 90] [--out-dir DIR] [--apply]
+  utr loop src/store/__tests__/auth.store.spec.ts [--loop] [--threshold 90] [--out-dir DIR] [--apply]
 """
 import argparse
 import difflib

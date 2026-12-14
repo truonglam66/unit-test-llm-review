@@ -1,0 +1,69 @@
+#!/bin/bash
+# utr: lệnh duy nhất của unit-test-llm-review. Gọi được từ bất kỳ thư mục nào (kể cả qua symlink của npm).
+set -e
+
+# Tìm thư mục thật của repo (npm cài lệnh dưới dạng symlink).
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+  LINK="$(readlink "$SOURCE")"
+  [[ "$LINK" = /* ]] && SOURCE="$LINK" || SOURCE="$(dirname "$SOURCE")/$LINK"
+done
+DIR="$(cd "$(dirname "$SOURCE")" && pwd)"
+
+PY="$DIR/.venv/bin/python"
+[ -x "$PY" ] || PY="$(command -v python3 || true)"
+
+usage() {
+  cat <<EOF
+utr: review, sửa và kiểm chứng unit test bằng LLM
+
+Dùng: utr <lệnh> [tham số]     (chạy từ thư mục gốc của project cần review)
+
+  review  <file-test...> [--out-dir DIR]   Review test theo rubric 7 tiêu chí        (viết tắt: r)
+  triage  <DIR>                            Lọc nhận xét đúng / sai                   (t)
+  fix     <DIR>                            Sửa test theo nhận xét đúng               (f)
+  verify  <DIR>                            Đo coverage + mutation test cũ / mới      (v)
+  loop    <file-test>                      Vòng lặp review -> sửa -> đo tự động      (l)
+  check                                    Kiểm tra AI đang dùng, gọi thử 1 lần      (c)
+  setup                                    Tạo .venv và cài matplotlib (vẽ biểu đồ)
+
+Ví dụ:
+  utr check
+  utr review src/store/__tests__/auth.store.spec.ts
+  utr review src/**/*.spec.ts --out-dir ~/ut-review-v1
+  utr triage ~/ut-review-v1 && utr fix ~/ut-review-v1 && utr verify ~/ut-review-v1
+
+Xem tham số của từng lệnh: utr <lệnh> --help
+Hướng dẫn đầy đủ: $DIR/README.md
+EOF
+}
+
+need_python() {
+  if [ -z "$PY" ]; then
+    echo "Lỗi: không tìm thấy python3. Cài Python 3.10+ (macOS: brew install python) rồi chạy lại." >&2
+    exit 1
+  fi
+}
+
+cmd="${1:-help}"
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+  review|r)  script=review_tests.py ;;
+  triage|t)  script=triage.py ;;
+  fix|f)     script=fix_tests.py ;;
+  verify|v)  script=verify_tests.py ;;
+  loop|l)    script=loop_tests.py ;;
+  check|c)   script=llm.py ;;
+  setup)
+    command -v python3 >/dev/null || { echo "Lỗi: chưa có python3." >&2; exit 1; }
+    python3 -m venv "$DIR/.venv" && "$DIR/.venv/bin/pip" install -q --disable-pip-version-check matplotlib
+    echo "Xong: $DIR/.venv (có matplotlib)."
+    exit 0 ;;
+  help|-h|--help) usage; exit 0 ;;
+  -v|--version) node -p "require('$DIR/package.json').version" 2>/dev/null || echo "?"; exit 0 ;;
+  *) echo "Lệnh không hợp lệ: $cmd" >&2; echo >&2; usage >&2; exit 2 ;;
+esac
+
+need_python
+exec "$PY" "$DIR/$script" "$@"

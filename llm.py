@@ -19,7 +19,7 @@ Các biến khác:
   tự chuyển sang `prompt` nếu model không hỗ trợ tool.
 - LLM_OUTPUT_LANG: ngôn ngữ phần chữ tự do trong kết quả (mặc định Vietnamese).
 
-Kiểm tra cấu hình: `python llm.py` (hoặc `./check-ai`).
+Kiểm tra cấu hình: `utr check` (hoặc `python llm.py`).
 """
 import json
 import os
@@ -106,7 +106,7 @@ OTHER_AI = """  • Claude API:   export LLM_BACKEND=anthropic ANTHROPIC_API_KEY
   • Ollama (máy local, miễn phí): ollama pull qwen2.5-coder:14b && export LLM_BACKEND=ollama
 Chi tiết: mục "Cấu hình AI" trong README.md"""
 
-SETUP_HINT = """Chọn MỘT trong các cách sau rồi chạy lại (kiểm tra bằng ./check-ai):
+SETUP_HINT = """Chọn MỘT trong các cách sau rồi chạy lại (kiểm tra bằng: utr check):
   • Claude (tài khoản Pro/Max, không cần key): cài Claude Code
       npm install -g @anthropic-ai/claude-code   rồi chạy `claude` và gõ /login
 """ + OTHER_AI
@@ -303,7 +303,7 @@ def _classify_http(status: int, body: str, backend: str, model: str) -> LLMError
     if any(s in t for s in ("insufficient_quota", "credit balance", "billing", "exceeded your current quota",
                             "payment required")) or status == 402:
         return LLMError("NO_CREDIT", short, "Nạp thêm credit / bật billing cho tài khoản API, "
-                        "hoặc dùng AI khác (xem ./check-ai).\n" + key_hint)
+                        "hoặc dùng AI khác (kiểm tra bằng: utr check).\n" + key_hint)
     if status in (401, 403) or "api key not valid" in t or "invalid_api_key" in t or "invalid x-api-key" in t:
         return LLMError("INVALID_API_KEY", short, "Key sai, đã bị thu hồi, hoặc dùng nhầm key của hãng khác.\n"
                         + key_hint)
